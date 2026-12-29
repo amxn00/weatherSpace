@@ -75,3 +75,45 @@ body[data-weather="snow"] .sky-canvas{opacity:.95;filter:hue-rotate(-12deg) brig
 body[data-weather="rain"] .hero-weather{background:radial-gradient(ellipse at 18% 8%,rgba(86,147,190,.2),transparent 48%),linear-gradient(115deg,rgba(17,47,68,.88),rgba(10,26,48,.84))}
 body[data-weather="storm"] .hero-weather{background:radial-gradient(ellipse at 18% 8%,rgba(128,118,179,.2),transparent 48%),linear-gradient(115deg,rgba(32,38,64,.9),rgba(13,22,43,.88))}
 body[data-weather="snow"] .hero-weather{background:radial-gradient(ellipse at 18% 8%,rgba(177,218,245,.2),transparent 48%),linear-gradient(115deg,rgba(29,57,78,.84),rgba(16,33,55,.86))}
+
+/* Final art direction: layered, cinematic atmosphere */
+.sky-canvas{opacity:.92;mix-blend-mode:screen;mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%)}
+.intro{position:relative;animation:intro-arrive .95s cubic-bezier(.2,.7,.2,1) both}
+.intro:after{content:"";position:absolute;left:0;bottom:0;width:min(38vw,360px);height:1px;background:linear-gradient(90deg,rgba(168,240,212,.55),transparent)}
+@keyframes intro-arrive{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.intro h1{max-width:850px;text-shadow:0 12px 70px rgba(89,154,180,.13)}
+.search-row{animation:intro-arrive .9s .12s both}
+.hero-weather{isolation:isolate}
+.hero-weather:before{width:420px;height:420px;right:10%;top:-285px;border-color:rgba(198,230,245,.13);box-shadow:0 0 0 34px rgba(189,228,255,.025),0 0 0 74px rgba(189,228,255,.018),0 0 110px rgba(157,207,237,.16)}
+.hero-weather:after{width:270px;height:270px;right:0;bottom:-210px;background:rgba(130,186,220,.16);filter:blur(48px)}
+.hero-main{gap:32px}
+.weather-symbol{position:relative;display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,151,.11),rgba(255,207,151,.025) 48%,transparent 72%);font-size:7rem}
+.weather-symbol:after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,224,183,.09);border-radius:50%;box-shadow:0 0 45px rgba(255,201,141,.08);animation:orbit-pulse 8s ease-in-out infinite}
+@keyframes orbit-pulse{50%{transform:scale(1.06);opacity:.45}}
+.temperature{font-variant-numeric:tabular-nums;line-height:.95;text-shadow:0 8px 45px rgba(167,220,227,.12)}
+.hero-side{max-width:340px}
+.outlook{font-size:1.08rem;max-width:30ch}
+.metric-grid{margin-top:18px}
+.metric{min-height:166px;padding:23px 24px}
+.metric p{letter-spacing:.02em}
+.metric strong{display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.forecast-section{margin-top:54px}
+.section-heading.compact h2{letter-spacing:-.055em}
+.hourly,.daily{border-color:rgba(185,216,247,.12);box-shadow:0 20px 70px rgba(0,0,0,.12)}
+.hour{min-width:88px;padding-block:12px}
+.hour .sym{font-size:1.8rem;margin:15px 0}
+.day{padding:18px 0}
+.day-name{letter-spacing:.01em}
+.sun-panel{position:relative;overflow:hidden;min-height:142px}
+.sun-panel:after{content:"";position:absolute;right:7%;top:-85px;width:180px;height:180px;border-radius:50%;background:rgba(255,193,129,.07);filter:blur(35px);pointer-events:none}
+.source-note{padding-bottom:18px}
+.footer{letter-spacing:.16em}
+@media(max-width:720px){
+ .sky-canvas{opacity:.55;mask-image:linear-gradient(to bottom,#000 0%,transparent 90%)}
+ .hero-main{gap:14px}
+ .weather-symbol{width:100px;height:100px;font-size:4.8rem}
+ .weather-symbol:after{inset:4px}
+ .hero-side{max-width:none}
+ .metric{min-height:140px}
+}
+@media(prefers-reduced-motion:reduce){.intro,.search-row{animation:none!important}.weather-symbol:after{animation:none!important}}
