@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WeatherSpace — a beautiful, real-time weather dashboard with forecasts, air quality and location search.">
+  <title>WeatherSpace — Your weather, in focus</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar shell">
+    <a class="brand" href="#" aria-label="WeatherSpace home"><span class="brand-mark">✳</span> weather<span>space</span></a>
+    <div class="top-actions">
+      <span class="live-label"><i></i> LIVE CONDITIONS</span>
+      <button class="icon-btn" id="unit-toggle" aria-label="Switch temperature unit" title="Switch °C / °F">°C</button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">THE SKY, DECODED</p><h1>Forecasts with<br><em>room to breathe.</em></h1></div>
+      <p class="intro-copy">A clearer view of what's happening outside.<br>Now, next, and the days ahead.</p>
+    </section>
+
+    <section class="search-row" aria-label="Find a location">
+      <form id="search-form" class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="city-input">Search city</label>
+        <input id="city-input" type="search" placeholder="Search a city or postcode..." autocomplete="off" required>
+        <kbd>ENTER ↵</kbd>
+        <button type="submit" class="search-submit">Explore</button>
+        <div id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions" hidden></div>
+      </form>
+      <button id="locate-btn" class="location-btn"><span>◎</span> Use my location</button>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Finding the weather around you…</div>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR LOCATION</p><h2 id="place-name">—</h2><p id="place-meta" class="muted">—</p></div>
+        <p class="updated" id="updated-at">—</p>
+      </div>
+
+      <section class="hero-weather panel">
+        <div class="hero-main">
+          <div class="weather-symbol" id="weather-icon" aria-hidden="true">☀</div>
+          <div><p class="condition" id="condition">Clear sky</p><div class="temperature"><span id="temperature">—</span><sup>°</sup></div><p class="feels">Feels like <span id="feels-like">—</span>° <span id="temp-unit">C</span></p></div>
+        </div>
+        <div class="hero-side"><p class="eyebrow">TODAY'S OUTLOOK</p><p id="outlook" class="outlook">—</p><div class="high-low"><span>↑ <b id="high">—</b>°</span><span>↓ <b id="low">—</b>°</span></div></div>
+      </section>
+
+      <section class="metric-grid" aria-label="Current weather details">
+        <article class="metric panel"><span class="metric-icon">◉</span><p>Humidity</p><strong id="humidity">—</strong><small>Relative humidity</small></article>
+        <article class="metric panel"><span class="metric-icon">↗</span><p>Wind</p><strong id="wind">—</strong><small id="wind-direction">Wind speed</small></article>
+        <article class="metric panel"><span class="metric-icon">⌁</span><p>UV index</p><strong id="uv">—</strong><small id="uv-label">Solar exposure</small></article>
+        <article class="metric panel"><span class="metric-icon">◌</span><p>Air quality</p><strong id="aqi">—</strong><small id="aqi-label">European AQI</small></article>
+      </section>
+
+      <section class="forecast-section">
+        <div class="section-heading compact"><div><p class="eyebrow">THE NEXT HOURS</p><h2>Hourly forecast</h2></div><span class="muted">Next 24 hours</span></div>
+        <div class="hourly panel" id="hourly-list"></div>
+      </section>
+
+      <section class="forecast-section">
+        <div class="section-heading compact"><div><p class="eyebrow">PLAN AHEAD</p><h2>7-day forecast</h2></div><span class="muted">A week at a glance</span></div>
+        <div class="daily panel" id="daily-list"></div>
+      </section>
+
+      <section class="sun-panel panel">
+        <div><p class="eyebrow">DAYLIGHT</p><h3>Chasing the sun</h3></div>
+        <div class="sun-times"><div><span>↗ SUNRISE</span><strong id="sunrise">—</strong></div><div><span>↘ SUNSET</span><strong id="sunset">—</strong></div></div>
+        <div class="daylight-track"><span id="daylight-progress"></span></div>
+      </section>
+      <p class="source-note">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Air quality by Open-Meteo Air Quality API. Forecasts are estimates.</p>
+    </section>
+    <section id="welcome" class="welcome panel">
+      <div class="welcome-icon">✳</div><h2>Somewhere, the weather is waiting.</h2><p>Search for a city or use your location to get a live snapshot, hourly outlook and a 7-day forecast.</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>WEATHERSPACE © 2026</span><span>Made for curious skies <b>✳</b></span><a href="https://github.com/amxn00/weatherSpace" target="_blank" rel="noreferrer">SOURCE ↗</a></footer>
+</body>
+</html>
