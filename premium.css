@@ -65,3 +65,13 @@ body{background:#050b15;isolation:isolate}
 .light .hero-weather{background:linear-gradient(115deg,rgba(211,239,231,.94),rgba(220,233,246,.94))}
 @media(max-width:720px){.intro{padding-top:58px}.intro h1{font-size:clamp(3rem,14vw,5rem)}.intro-copy{max-width:unset}.hero-weather{min-height:unset;padding:27px 22px}.temperature{font-size:4.6rem}.weather-symbol{font-size:4.8rem}.metric{min-height:145px}.sky-canvas{opacity:.48}}
 @media(prefers-reduced-motion:reduce){.ambient,.weather-symbol,.welcome-icon{animation:none!important}.forecast-section{animation:none!important}.metric,.icon-btn,.location-btn{transition:none!important}}
+
+/* Atmosphere shifts with the forecast */
+body[data-weather="clear"] .sky-canvas{opacity:.9}
+body[data-weather="cloud"] .sky-canvas{opacity:.72;filter:hue-rotate(12deg)}
+body[data-weather="rain"] .sky-canvas{opacity:.88;filter:hue-rotate(35deg) saturate(.78)}
+body[data-weather="storm"] .sky-canvas{opacity:1;filter:hue-rotate(62deg) saturate(.72)}
+body[data-weather="snow"] .sky-canvas{opacity:.95;filter:hue-rotate(-12deg) brightness(1.2)}
+body[data-weather="rain"] .hero-weather{background:radial-gradient(ellipse at 18% 8%,rgba(86,147,190,.2),transparent 48%),linear-gradient(115deg,rgba(17,47,68,.88),rgba(10,26,48,.84))}
+body[data-weather="storm"] .hero-weather{background:radial-gradient(ellipse at 18% 8%,rgba(128,118,179,.2),transparent 48%),linear-gradient(115deg,rgba(32,38,64,.9),rgba(13,22,43,.88))}
+body[data-weather="snow"] .hero-weather{background:radial-gradient(ellipse at 18% 8%,rgba(177,218,245,.2),transparent 48%),linear-gradient(115deg,rgba(29,57,78,.84),rgba(16,33,55,.86))}
