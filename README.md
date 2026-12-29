@@ -28,7 +28,7 @@ Open http://localhost:4173. For local development, use any static server (the ge
 
 ## Data and privacy
 
-Weather, geocoding and air-quality data are fetched from [Open-Meteo](https://open-meteo.com/). Your browser sends the searched city or coordinates to those public APIs. Geolocation is requested only after you press **Use my location** or on initial page load where supported; deny permission and search manually if preferred. The app stores only your display unit and theme in localStorage. No location history is stored.
+Weather, geocoding and air-quality data are fetched from [Open-Meteo](https://open-meteo.com/). Your browser sends the searched city or coordinates to those public APIs. Geolocation is requested only after you press **Use my location**; deny permission and search manually if preferred. The app stores only your display unit and theme in localStorage. No location history is stored.
 
 ## Architecture
 
