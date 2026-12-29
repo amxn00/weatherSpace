@@ -19,4 +19,4 @@ $("city-input").addEventListener("input",()=>{const q=$("city-input").value.trim
 $("locate-btn").addEventListener("click",useLocation);$("unit-toggle").addEventListener("click",setUnit);$("theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("light");localStorage.setItem("ws-theme",document.body.classList.contains("light")?"light":"dark");});
 if(localStorage.getItem("ws-theme")==="light")document.body.classList.add("light");$("unit-toggle").textContent="°"+state.unit;
 document.addEventListener("click",event=>{if(!event.target.closest(".search-box"))$("suggestions").hidden=true;});
-if(navigator.geolocation)useLocation();else setStatus("Search for a city to see its weather.");
+setStatus("Search for a city or use your location to see the weather.");
